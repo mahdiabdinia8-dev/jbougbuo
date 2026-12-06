@@ -1,0 +1,2618 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>سنجاب و بلوط طلایی | بازی آموزشی سه‌بعدی</title>
+
+  <style>
+    /* =========================================================
+       استایل‌های کاملاً داخلی (بدون نیاز به اینترنت یا فیلترشکن)
+       ========================================================= */
+    :root {
+      --amber-50: #fffbeb;
+      --amber-100: #fef3c7;
+      --amber-200: #fde68a;
+      --amber-300: #fcd34d;
+      --amber-400: #fbbf24;
+      --amber-500: #f59e0b;
+      --amber-600: #d97706;
+      --amber-700: #b45309;
+      --amber-800: #92400e;
+      --amber-900: #78350f;
+      --amber-950: #451a03;
+      --orange-500: #f97316;
+      --orange-600: #ea580c;
+      --emerald-50: #ecfdf5;
+      --emerald-100: #d1fae5;
+      --emerald-300: #6ee7b7;
+      --emerald-500: #10b981;
+      --emerald-600: #059669;
+      --emerald-700: #047857;
+      --emerald-800: #065f46;
+      --emerald-900: #064e3b;
+      --rose-50: #fff1f2;
+      --rose-100: #ffe4e6;
+      --rose-200: #fecdd3;
+      --rose-300: #fda4af;
+      --rose-500: #f43f5e;
+      --rose-600: #e11d48;
+      --rose-700: #be123c;
+      --rose-900: #881337;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      font-family: 'Vazirmatn', 'IRANSans', 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: linear-gradient(160deg, #fff7ed 0%, #fef3c7 50%, #fde68a 100%);
+      color: var(--amber-950);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* انیمیشن‌ها */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.9) translateY(18px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .animate-float {
+      animation: floatSlow 2.8s ease-in-out infinite;
+    }
+
+    /* دکمه‌های بازی */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      outline: none;
+    }
+
+    .game-btn {
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+      box-shadow: 0 5px 0 rgba(120, 53, 15, 0.28);
+    }
+    .game-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(120, 53, 15, 0.28);
+    }
+
+    /* کارت کتاب داستان */
+    .storybook-card {
+      background: linear-gradient(180deg, #fffdf7 0%, #fef9e7 100%);
+      border: 4px solid var(--amber-500);
+      border-radius: 24px;
+      box-shadow: 0 18px 40px rgba(69, 26, 3, 0.28), inset 0 0 0 3px var(--amber-200);
+    }
+
+    /* ==================== صفحه ثبت‌نام ==================== */
+    .screen-page {
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 16px;
+    }
+
+    .screen-center {
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+    }
+
+    .container-sm {
+      width: 100%;
+      max-width: 440px;
+      margin: auto;
+    }
+
+    .hero-header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .hero-avatar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 96px;
+      height: 96px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #fcd34d, #fb923c, #d97706);
+      border: 4px solid #ffffff;
+      box-shadow: 0 12px 24px rgba(180, 83, 9, 0.28);
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--amber-950);
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--amber-800);
+      margin-top: 4px;
+    }
+
+    .card-white {
+      background: rgba(255, 255, 255, 0.96);
+      border: 2px solid var(--amber-200);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 14px 32px rgba(120, 53, 15, 0.14);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 8px;
+    }
+
+    .card-head h2 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--amber-900);
+    }
+
+    .badge-pill {
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--amber-100);
+      color: var(--amber-800);
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--amber-950);
+      margin-bottom: 6px;
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--amber-950);
+      background: #fffbeb;
+      border: 2px solid var(--amber-200);
+      border-radius: 16px;
+      padding: 12px 14px;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .form-input:focus, .form-select:focus {
+      border-color: var(--amber-500);
+      background: #ffffff;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 400px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .error-box {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--rose-600);
+      background: var(--rose-50);
+      border: 1px solid var(--rose-200);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: linear-gradient(270deg, var(--amber-500), var(--orange-500));
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-emerald {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: linear-gradient(270deg, var(--emerald-500), var(--emerald-600));
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .counselor-wrap {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--amber-100);
+    }
+
+    .btn-counselor {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: var(--amber-50);
+      border: 1px solid var(--amber-300);
+      color: var(--amber-900);
+      font-size: 13px;
+      font-weight: 700;
+      transition: background 0.18s;
+    }
+    .btn-counselor:hover {
+      background: var(--amber-100);
+    }
+
+    .designer-footer {
+      width: 100%;
+      max-width: 440px;
+      margin: 16px auto 0;
+      text-align: center;
+      background: rgba(120, 53, 15, 0.92);
+      color: var(--amber-50);
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(69, 26, 3, 0.16);
+    }
+
+    /* ==================== کارت داستان ==================== */
+    .story-card-inner {
+      padding: 20px;
+    }
+
+    .story-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .badge-orange {
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--amber-500);
+      color: #ffffff;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .link-btn {
+      background: none;
+      color: var(--amber-700);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .story-visual {
+      width: 100%;
+      height: 132px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #fef3c7, #ffedd5);
+      border: 2px solid var(--amber-200);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 52px;
+      margin-bottom: 14px;
+    }
+
+    .story-title {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--amber-950);
+      margin-bottom: 8px;
+    }
+
+    .story-text {
+      font-size: 14px;
+      line-height: 1.9;
+      font-weight: 600;
+      color: var(--amber-900);
+      margin-bottom: 16px;
+    }
+
+    .dilemma-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .dilemma-btn {
+      width: 100%;
+      text-align: right;
+      padding: 12px;
+      border-radius: 14px;
+      border: 2px solid var(--amber-200);
+      background: #ffffff;
+      color: var(--amber-950);
+      font-size: 13px;
+      font-weight: 700;
+      transition: background 0.15s;
+    }
+    .dilemma-btn.plant-opt {
+      border-color: var(--emerald-300);
+      background: rgba(236, 253, 245, 0.7);
+      color: var(--emerald-900);
+    }
+
+    .feedback-msg {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 12px;
+      line-height: 1.7;
+    }
+    .feedback-ok {
+      background: var(--emerald-100);
+      color: var(--emerald-900);
+      border: 1px solid var(--emerald-300);
+    }
+    .feedback-warn {
+      background: var(--amber-100);
+      color: var(--amber-900);
+      border: 1px solid var(--amber-300);
+    }
+    .feedback-err {
+      background: var(--rose-50);
+      color: var(--rose-900);
+      border: 1px solid var(--rose-200);
+    }
+
+    .card-footer-credit {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--amber-200);
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber-800);
+    }
+
+    /* ==================== بازی سه‌بعدی ==================== */
+    #game-3d-wrapper {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      background: #ffe7ba;
+    }
+
+    #world-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    .hud-top {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .hud-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hud-stats {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid var(--amber-300);
+      border-radius: 16px;
+      padding: 6px 12px;
+      box-shadow: 0 6px 16px rgba(69, 26, 3, 0.16);
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .hud-sep {
+      width: 1px;
+      height: 16px;
+      background: var(--amber-300);
+    }
+
+    .hud-score-txt {
+      color: var(--emerald-700);
+    }
+
+    .mute-btn {
+      pointer-events: auto;
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid var(--amber-300);
+      box-shadow: 0 6px 16px rgba(69, 26, 3, 0.16);
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .compass-pill {
+      align-self: center;
+      background: rgba(69, 26, 3, 0.82);
+      color: var(--amber-100);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    #compass-arrow {
+      display: inline-block;
+      font-size: 16px;
+      transition: transform 0.08s linear;
+    }
+
+    #touch-hint {
+      position: fixed;
+      bottom: 166px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      pointer-events: none;
+      background: rgba(0, 0, 0, 0.58);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: opacity 0.5s;
+    }
+
+    /* جوی‌استیک لمسی موبایل */
+    #joystick-zone {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 132px;
+      height: 132px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(255, 251, 235, 0.52) 0%, rgba(217, 119, 6, 0.32) 100%);
+      border: 3px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 10px 24px rgba(69, 26, 3, 0.25);
+      z-index: 25;
+      touch-action: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #joystick-knob {
+      width: 58px;
+      height: 58px;
+      border-radius: 9999px;
+      background: linear-gradient(145deg, #fbbf24, #d97706);
+      border: 3px solid #fffbeb;
+      box-shadow: 0 6px 14px rgba(120, 53, 15, 0.42);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    /* ==================== مودال‌ها (سوالات، رمز، پنل مشاور) ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(69, 26, 3, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.z-high {
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.65);
+    }
+
+    .quiz-card {
+      width: 100%;
+      max-width: 440px;
+      padding: 18px;
+      margin: auto;
+    }
+
+    .quiz-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-warn-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--amber-800);
+      background: var(--amber-100);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .quiz-question-box {
+      width: 100%;
+      border-radius: 16px;
+      background: linear-gradient(270deg, #fef3c7, #fefce8, #ffedd5);
+      border: 2px solid var(--amber-200);
+      padding: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .quiz-emoji-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: #ffffff;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+
+    .quiz-q-text {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--amber-950);
+      line-height: 1.7;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .quiz-opt-btn {
+      width: 100%;
+      text-align: right;
+      padding: 12px;
+      border-radius: 16px;
+      border: 2px solid var(--amber-200);
+      background: #ffffff;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      transition: transform 0.1s, background 0.15s;
+    }
+
+    .quiz-opt-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: var(--amber-100);
+      color: var(--amber-900);
+      font-size: 12px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .opt-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--amber-950);
+      line-height: 1.7;
+    }
+
+    .quiz-opt-btn.opt-correct-selected {
+      border-color: var(--emerald-600);
+      background: var(--emerald-500);
+    }
+    .quiz-opt-btn.opt-correct-selected .opt-letter {
+      background: #ffffff;
+      color: var(--emerald-700);
+    }
+    .quiz-opt-btn.opt-correct-selected .opt-text {
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .quiz-opt-btn.opt-wrong-selected {
+      border-color: var(--rose-600);
+      background: var(--rose-500);
+    }
+    .quiz-opt-btn.opt-wrong-selected .opt-letter {
+      background: #ffffff;
+      color: var(--rose-700);
+    }
+    .quiz-opt-btn.opt-wrong-selected .opt-text {
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .quiz-opt-btn.opt-correct-reveal {
+      border-color: var(--emerald-500);
+      background: var(--emerald-50);
+    }
+    .quiz-opt-btn.opt-correct-reveal .opt-letter {
+      background: var(--emerald-500);
+      color: #ffffff;
+    }
+    .quiz-opt-btn.opt-correct-reveal .opt-text {
+      color: var(--emerald-900);
+    }
+
+    /* ==================== گواهی پایان بازی ==================== */
+    .cert-card {
+      width: 100%;
+      max-width: 440px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .cert-badge {
+      display: inline-block;
+      background: var(--emerald-100);
+      color: var(--emerald-800);
+      border: 1px solid var(--emerald-300);
+      font-size: 12px;
+      font-weight: 900;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .cert-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .cert-stat-box {
+      border-radius: 16px;
+      padding: 12px 8px;
+      border: 2px solid var(--amber-200);
+      background: var(--amber-50);
+    }
+    .cert-stat-box.green {
+      border-color: var(--emerald-300);
+      background: var(--emerald-50);
+    }
+
+    .cert-stat-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--amber-700);
+      margin-bottom: 4px;
+    }
+    .cert-stat-box.green .cert-stat-label {
+      color: var(--emerald-700);
+    }
+
+    .cert-stat-val {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--amber-600);
+    }
+    .cert-stat-box.green .cert-stat-val {
+      color: var(--emerald-600);
+    }
+
+    .cert-message {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--amber-200);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: right;
+      font-size: 12px;
+      line-height: 1.8;
+      font-weight: 600;
+      color: var(--amber-900);
+      margin-bottom: 14px;
+    }
+
+    .cert-quran {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--amber-100);
+      color: var(--emerald-800);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* ==================== مودال رمز و پنل مشاور ==================== */
+    .pin-card {
+      width: 100%;
+      max-width: 320px;
+      background: #ffffff;
+      border: 2px solid var(--amber-300);
+      border-radius: 24px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .pin-input {
+      width: 100%;
+      text-align: center;
+      letter-spacing: 6px;
+      font-size: 20px;
+      font-weight: 900;
+      border-radius: 16px;
+      border: 2px solid var(--amber-200);
+      background: var(--amber-50);
+      padding: 10px;
+      margin: 12px 0 8px;
+      outline: none;
+    }
+    .pin-input:focus {
+      border-color: var(--amber-500);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-sm-amber {
+      flex: 1;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--amber-500);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .btn-sm-gray {
+      flex: 1;
+      padding: 10px;
+      border-radius: 12px;
+      background: #f3f4f6;
+      color: #374151;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .btn-sm-rose {
+      flex: 1;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--rose-600);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    /* پنل مشاور */
+    .dash-panel {
+      width: 100%;
+      max-width: 860px;
+      max-height: 92dvh;
+      background: #ffffff;
+      border: 2px solid var(--amber-300);
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+    }
+
+    .dash-header {
+      background: linear-gradient(270deg, var(--amber-600), var(--orange-500));
+      color: #ffffff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dash-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .dash-toolbar {
+      padding: 12px 16px;
+      background: #fffbeb;
+      border-bottom: 1px solid var(--amber-200);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dash-kpis {
+      display: flex;
+      gap: 10px;
+    }
+
+    .kpi-box {
+      background: #ffffff;
+      border: 1px solid var(--amber-200);
+      border-radius: 14px;
+      padding: 6px 14px;
+      text-align: center;
+    }
+    .kpi-box.green {
+      border-color: var(--emerald-300);
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber-700);
+    }
+    .kpi-box.green .kpi-label {
+      color: var(--emerald-700);
+    }
+
+    .kpi-val {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--amber-950);
+    }
+    .kpi-box.green .kpi-val {
+      color: var(--emerald-700);
+    }
+
+    .dash-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-csv {
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: var(--emerald-600);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .btn-clear {
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: var(--rose-100);
+      color: var(--rose-700);
+      border: 1px solid var(--rose-300);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .dash-table-wrap {
+      flex: 1;
+      overflow: auto;
+      padding: 12px 16px;
+    }
+
+    table.dash-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      min-width: 600px;
+    }
+
+    table.dash-table thead tr {
+      background: var(--amber-100);
+      color: var(--amber-950);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    table.dash-table th, table.dash-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--amber-100);
+      font-size: 13px;
+    }
+
+    .score-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .score-pill.high {
+      background: var(--emerald-100);
+      color: var(--emerald-800);
+    }
+    .score-pill.mid {
+      background: var(--amber-100);
+      color: var(--amber-900);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== مرحله ۰: صفحه ثبت‌نام دانش‌آموز ==================== -->
+  <section id="screen-register" class="screen-page">
+    <div class="container-sm">
+      <div class="hero-header">
+        <div class="hero-avatar animate-float">
+          <!-- تصویر SVG کارتونی سنجاب و بلوط طلایی -->
+          <svg viewBox="0 0 100 100" width="76" height="76" aria-label="پوفی سنجاب">
+            <ellipse cx="66" cy="58" rx="22" ry="26" fill="#c2410c" transform="rotate(18 66 58)"/>
+            <ellipse cx="68" cy="56" rx="14" ry="18" fill="#ea580c" transform="rotate(18 68 56)"/>
+            <ellipse cx="44" cy="64" rx="19" ry="20" fill="#ea580c"/>
+            <ellipse cx="39" cy="67" rx="10" ry="13" fill="#ffedd5"/>
+            <circle cx="42" cy="39" r="16" fill="#ea580c"/>
+            <ellipse cx="34" cy="24" rx="5" ry="9" fill="#c2410c" transform="rotate(-15 34 24)"/>
+            <ellipse cx="48" cy="24" rx="5" ry="9" fill="#c2410c" transform="rotate(15 48 24)"/>
+            <circle cx="36" cy="37" r="3" fill="#1c1917"/>
+            <circle cx="35" cy="36" r="1" fill="#ffffff"/>
+            <circle cx="29" cy="43" r="2.6" fill="#451a03"/>
+            <ellipse cx="27" cy="63" rx="8" ry="10" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+            <path d="M19 59 Q27 50 35 59 Z" fill="#92400e"/>
+          </svg>
+        </div>
+        <h1 class="hero-title">سنجاب و بلوط طلایی</h1>
+        <p class="hero-subtitle">ماجراجویی سه‌بعدی در جنگل پاییزی 🍂🌰</p>
+      </div>
+
+      <div class="card-white">
+        <div class="card-head">
+          <h2>ورود دانش‌آموز</h2>
+          <span class="badge-pill">گروه سنی ۷ تا ۱۲ سال</span>
+        </div>
+
+        <form id="register-form" novalidate>
+          <div class="form-group">
+            <label for="student-name" class="form-label">نام و نام خانوادگی</label>
+            <input id="student-name" type="text" class="form-input" placeholder="مثلاً: زهرا احمدی" required />
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="student-school" class="form-label">نام مدرسه</label>
+              <select id="student-school" class="form-select" required>
+                <option value="نبوت">دبستان نبوت</option>
+                <option value="۱۷ شهریور">دبستان ۱۷ شهریور</option>
+                <option value="سایر">سایر مدارس</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="student-grade" class="form-label">پایه تحصیلی</label>
+              <select id="student-grade" class="form-select" required>
+                <option value="اول">پایه اول</option>
+                <option value="دوم">پایه دوم</option>
+                <option value="سوم">پایه سوم</option>
+                <option value="چهارم">پایه چهارم</option>
+                <option value="پنجم">پایه پنجم</option>
+                <option value="ششم">پایه ششم</option>
+              </select>
+            </div>
+          </div>
+
+          <p id="register-error" class="error-box hidden">
+            لطفاً نام و نام خانوادگی خود را وارد کنید.
+          </p>
+
+          <button type="submit" class="game-btn btn-primary">
+            <span>شروع ماجراجویی پوفی</span>
+            <span>🐿️✨</span>
+          </button>
+        </form>
+
+        <div class="counselor-wrap">
+          <button id="open-counselor-btn" type="button" class="btn-counselor">
+            📊 پنل مشاور / مشاهده نمرات دانش‌آموزان
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="designer-footer">
+      طراح: اطهر غاله | مشاور دبستان‌های نبوت و هفده شهریور بوشهر
+    </footer>
+  </section>
+
+  <!-- ==================== مرحله ۱: معرفی داستان و انتخاب راه‌حل ==================== -->
+  <section id="screen-story" class="screen-center hidden">
+    <div class="container-sm storybook-card story-card-inner animate-pop">
+      <div class="story-top">
+        <span id="story-step-badge" class="badge-orange">داستان پوفی (۱ از ۳)</span>
+        <button id="story-skip-btn" type="button" class="link-btn">ورود مستقیم به جنگل</button>
+      </div>
+
+      <div id="story-visual" class="story-visual">🐿️🍂🌰</div>
+      <h3 id="story-title" class="story-title">پوفی و کشف بلوط طلایی</h3>
+      <p id="story-text" class="story-text"></p>
+
+      <div id="story-dilemma" class="dilemma-list hidden">
+        <button type="button" data-choice="hide" class="dilemma-btn">
+          🙈 در لانه‌ام پنهانش کنم تا فقط مال خودم باشد
+        </button>
+        <button type="button" data-choice="split" class="dilemma-btn">
+          ✂️ آن را تکه‌تکه کنم و بین همه تقسیم کنم
+        </button>
+        <button type="button" data-choice="plant" class="dilemma-btn plant-opt">
+          🌱 با کمک دوستانم آن را بکاریم تا درخت بزرگی شود!
+        </button>
+        <p id="dilemma-feedback" class="feedback-msg hidden"></p>
+      </div>
+
+      <button id="story-next-btn" type="button" class="game-btn btn-emerald">
+        ادامه داستان ⬅️
+      </button>
+
+      <div class="card-footer-credit">
+        طراح: اطهر غاله | مشاور دبستان‌های نبوت و هفده شهریور بوشهر
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== مرحله ۲: جنگل سه‌بعدی پوفی (موتور سه‌بعدی داخلی) ==================== -->
+  <section id="screen-3d" class="hidden">
+    <div id="game-3d-wrapper">
+      <canvas id="world-canvas"></canvas>
+
+      <div class="hud-top">
+        <div class="hud-row">
+          <div class="hud-stats">
+            <span>🌰</span>
+            <span id="hud-acorns">۰ / ۸</span>
+            <span class="hud-sep"></span>
+            <span>⭐</span>
+            <span id="hud-score" class="hud-score-txt">۰</span>
+          </div>
+
+          <button id="mute-btn" type="button" class="mute-btn" aria-label="صدا">🔊</button>
+        </div>
+
+        <div class="compass-pill">
+          <span id="compass-arrow">⬆️</span>
+          <span id="compass-text">به دنبال بلوط طلایی بگرد!</span>
+        </div>
+      </div>
+
+      <div id="touch-hint">با دایره پایین پوفی را حرکت بده 🐿️</div>
+
+      <div id="joystick-zone" aria-label="کنترل حرکت پوفی">
+        <div id="joystick-knob">🐾</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== پنجره دوبعدی سوال و چیستان (انتخاب قطعی یک‌باره) ==================== -->
+  <div id="quiz-modal" class="modal-backdrop hidden">
+    <div class="storybook-card quiz-card animate-pop">
+      <div class="quiz-header">
+        <span id="quiz-badge" class="badge-orange">بلوط ۱ از ۸</span>
+        <span class="quiz-warn-badge">⚠️ هر سوال فقط یک بار انتخاب می‌شود</span>
+      </div>
+
+      <div class="quiz-question-box">
+        <div id="quiz-emoji" class="quiz-emoji-box">🌰</div>
+        <h3 id="quiz-question" class="quiz-q-text"></h3>
+      </div>
+
+      <div id="quiz-options" class="quiz-options"></div>
+
+      <div id="quiz-feedback" class="feedback-msg hidden" style="margin-bottom: 12px;"></div>
+
+      <button id="quiz-continue-btn" type="button" class="game-btn btn-emerald hidden">
+        ادامه جستجو در جنگل 🐿️
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== مرحله ۳: گواهی پایان بازی و کارنامه ==================== -->
+  <section id="screen-certificate" class="screen-center hidden">
+    <div class="storybook-card cert-card animate-pop">
+      <div style="font-size: 46px; margin-bottom: 6px;" class="animate-float">🌳✨🏆</div>
+      <span class="cert-badge">نشان قهرمان مهارت‌های زندگی</span>
+      <h2 style="font-size: 24px; font-weight: 900; margin-bottom: 4px;">آفرین قهرمان!</h2>
+      <p id="cert-student-info" style="font-size: 13px; font-weight: 700; color: var(--amber-800);"></p>
+
+      <div class="cert-stats">
+        <div class="cert-stat-box">
+          <div class="cert-stat-label">بلوط‌های پیدا شده</div>
+          <div id="cert-acorns" class="cert-stat-val">۸ از ۸ 🌰</div>
+        </div>
+        <div class="cert-stat-box green">
+          <div class="cert-stat-label">نمره آزمون</div>
+          <div id="cert-score" class="cert-stat-val">۰ از ۸ ⭐</div>
+        </div>
+      </div>
+
+      <div class="cert-message">
+        <p style="font-weight: 900; color: var(--amber-950); margin-bottom: 4px;">🌱 پیام داستان:</p>
+        <p>خوبی را فقط برای خودمان نگه نداریم؛ خوبی وقتی با دیگران قسمت می‌شود می‌تواند مانند یک درخت پربار چند برابر شود.</p>
+        <p class="cert-quran">
+          «مثل کسانی که اموال خود را در راه خدا انفاق می‌کنند، مانند دانه‌ای است که هفت خوشه برویاند و در هر خوشه صد دانه باشد.» (سوره بقره، آیه ۲۶۱)
+        </p>
+      </div>
+
+      <p style="font-size: 12px; font-weight: 700; color: var(--emerald-700); margin-bottom: 12px;">
+        ✅ نتیجه شما در کارنامه ثبت شد.
+      </p>
+
+      <button id="play-again-btn" type="button" class="game-btn btn-primary">
+        بازی مجدد / دانش‌آموز جدید 🔄
+      </button>
+
+      <div class="card-footer-credit">
+        طراح: اطهر غاله | مشاور دبستان‌های نبوت و هفده شهریور بوشهر
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== مودال رمز عبور پنل مشاور ==================== -->
+  <div id="pin-modal" class="modal-backdrop z-high hidden">
+    <div class="pin-card animate-pop">
+      <div style="font-size: 32px; margin-bottom: 6px;">🔐</div>
+      <h3 style="font-size: 17px; font-weight: 900; color: var(--amber-950);">ورود به پنل مشاور</h3>
+      <input id="pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="رمز را وارد کنید" class="pin-input" />
+      <p id="pin-error" class="hidden" style="font-size: 12px; font-weight: 700; color: var(--rose-600); margin-bottom: 6px;">
+        رمز عبور اشتباه است!
+      </p>
+      <div class="btn-row">
+        <button id="pin-submit-btn" type="button" class="game-btn btn-sm-amber">ورود</button>
+        <button id="pin-cancel-btn" type="button" class="btn-sm-gray">انصراف</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== پنل مشاور و کارنامه دانش‌آموزان ==================== -->
+  <div id="dashboard-modal" class="modal-backdrop z-high hidden">
+    <div class="dash-panel animate-pop">
+      <div class="dash-header">
+        <div>
+          <h3 style="font-size: 16px; font-weight: 900;">📊 پنل مشاور و کارنامه دانش‌آموزان</h3>
+          <p style="font-size: 11px; color: var(--amber-100); font-weight: 600;">
+            طراح: اطهر غاله | مشاور دبستان‌های نبوت و هفده شهریور بوشهر
+          </p>
+        </div>
+        <button id="close-dashboard-btn" type="button" class="dash-close">✕</button>
+      </div>
+
+      <div class="dash-toolbar">
+        <div class="dash-kpis">
+          <div class="kpi-box">
+            <div class="kpi-label">تعداد کل شرکت‌کنندگان</div>
+            <div id="dash-total-count" class="kpi-val">۰</div>
+          </div>
+          <div class="kpi-box green">
+            <div class="kpi-label">میانگین نمره (از ۸)</div>
+            <div id="dash-avg-score" class="kpi-val">۰</div>
+          </div>
+        </div>
+
+        <div class="dash-actions">
+          <button id="export-csv-btn" type="button" class="game-btn btn-csv">📥 دریافت فایل اکسل (CSV)</button>
+          <button id="clear-data-btn" type="button" class="btn-clear">🗑️ پاک کردن اطلاعات</button>
+        </div>
+      </div>
+
+      <div class="dash-table-wrap">
+        <table class="dash-table">
+          <thead>
+            <tr>
+              <th>ردیف</th>
+              <th>نام دانش‌آموز</th>
+              <th>مدرسه</th>
+              <th>پایه</th>
+              <th>بلوط‌ها</th>
+              <th>نمره آزمون (از ۸)</th>
+              <th>تاریخ و ساعت</th>
+            </tr>
+          </thead>
+          <tbody id="dash-table-body">
+            <tr>
+              <td colspan="7" style="text-align: center; padding: 24px; color: var(--amber-700); font-weight: 700;">
+                هنوز رکوردی ثبت نشده است.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== مودال تایید پاک کردن اطلاعات ==================== -->
+  <div id="confirm-clear-modal" class="modal-backdrop z-high hidden">
+    <div class="pin-card animate-pop" style="border-color: var(--rose-300);">
+      <div style="font-size: 32px; margin-bottom: 6px;">⚠️</div>
+      <h4 style="font-size: 16px; font-weight: 900; color: var(--rose-700); margin-bottom: 6px;">پاک کردن تمام رکوردها؟</h4>
+      <p style="font-size: 12px; font-weight: 600; color: #4b5563; margin-bottom: 14px;">
+        با تایید این گزینه، تمام نمرات ثبت‌شده دانش‌آموزان حذف خواهد شد.
+      </p>
+      <div class="btn-row">
+        <button id="confirm-clear-yes" type="button" class="btn-sm-rose">بله، پاک شود</button>
+        <button id="confirm-clear-no" type="button" class="btn-sm-gray">انصراف</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== اسکریپت کامل بازی (کاملاً آفلاین و بدون فیلترشکن) ==================== -->
+  <script>
+    // =========================================================
+    // ۱. داده‌های داستان و ۸ سوال/چیستان
+    // =========================================================
+    const STORY_CARDS = [
+      {
+        visual: "🐿️🍂🌰",
+        title: "پوفی و کشف بلوط طلایی",
+        text: "صبح یک روز پاییزی، پوفی سنجاب کوچولوی دم‌پرپشت در جنگل به دنبال خوراکی می‌گشت که ناگهان میان برگ‌های خشک، یک بلوط طلایی و درخشان پیدا کرد!"
+      },
+      {
+        visual: "🐰🦔🐦",
+        title: "نگرانی دوستان جنگل",
+        text: "خرگوش کوچولو فقط چند هویج داشت، پرنده‌ها دانه کافی جمع نکرده بودند و جوجه‌تیغی هم نگران زمستان بود. پوفی دلش می‌خواست کاری کند که همه خوشحال شوند."
+      },
+      {
+        visual: "🤔✨🌱",
+        title: "به نظر تو پوفی چه کار کند؟",
+        text: "پوفی فقط یک بلوط طلایی دارد. بهترین تصمیم برای کمک به همه دوستان چیست؟ یکی از راه‌حل‌ها را انتخاب کن:",
+        isDilemma: true
+      }
+    ];
+
+    const QUESTIONS = [
+      {
+        type: "سوال داستان",
+        emoji: "🐿️",
+        question: "پوفی وقتی فهمید دوستانش برای زمستان خوراکی کمی دارند، چه کاری کرد؟",
+        options: [
+          "بلوط را در لانه‌اش پنهان کرد تا کسی نبیند",
+          "از جنگل رفت تا دوستانش را نبیند",
+          "به فکر راهی افتاد که همه از آن بهره‌مند شوند",
+          "بلوط را زیر برگ‌ها رها کرد"
+        ],
+        correct: 2
+      },
+      {
+        type: "سوال داستان",
+        emoji: "🌳",
+        question: "چرا کاشتن بلوط طلایی راه‌حل خوبی بود؟",
+        options: [
+          "چون پوفی بلوط طلایی را دوست نداشت",
+          "چون بعد از مدتی درختی می‌رویید و خوراکی بیشتری فراهم می‌شد",
+          "چون می‌خواستند فقط خاک‌بازی کنند",
+          "چون بلوط خیلی سنگین بود"
+        ],
+        correct: 1
+      },
+      {
+        type: "مهارت زندگی",
+        emoji: "💛",
+        question: "کدام رفتار نشان‌دهنده‌ی «همدلی» است؟",
+        options: [
+          "توجه به نگرانی دوستان و فکر کردن به نیازشان",
+          "نگه داشتن همه چیز فقط برای خودمان",
+          "بی‌توجهی به ناراحتی دیگران",
+          "سر به سر گذاشتن دوستان در زمان مشکل"
+        ],
+        correct: 0
+      },
+      {
+        type: "کار گروهی",
+        emoji: "🤝",
+        question: "حیوانات جنگل برای مراقبت از جوانه چه کردند؟",
+        options: [
+          "هرکدام بخشی از مراقبت را بر عهده گرفتند",
+          "همه کارها را فقط به پوفی سپردند",
+          "جوانه را به حال خودش رها کردند",
+          "فقط از دور به آن نگاه می‌کردند"
+        ],
+        correct: 0
+      },
+      {
+        type: "مهارت زندگی",
+        emoji: "⏳",
+        question: "وقتی برای دیدن نتیجه‌ی یک کار خوب باید مدتی صبر کنیم، چه مهارتی به ما کمک می‌کند؟",
+        options: [
+          "ناامید شدن و رها کردن کار",
+          "صبر و ادامه دادن مراقبت و تلاش",
+          "عجله کردن و خراب کردن کار",
+          "قهر کردن با دوستان"
+        ],
+        correct: 1
+      },
+      {
+        type: "چیستان ۱",
+        emoji: "🌱",
+        question: "«کوچولو بودم، زیر خاک جایم دادند؛ با آب و آفتاب و کمی صبر، قد کشیدم و به درختی بزرگ تبدیل شدم. من چه بودم؟»",
+        options: [
+          "سنگ کوچک جنگل",
+          "بلوطی که کاشته شد",
+          "برگ خشک پاییزی",
+          "شاخه شکسته"
+        ],
+        correct: 1
+      },
+      {
+        type: "چیستان ۲",
+        emoji: "🎁",
+        question: "«من وقتی بین دوستان تقسیم می‌شوم، کم نمی‌شوم؛ گاهی شادی و دوستی را بیشتر می‌کنم. من چه کاری هستم؟»",
+        options: [
+          "پنهان‌کاری",
+          "خودخواهی",
+          "بخشندگی",
+          "حسادت"
+        ],
+        correct: 2
+      },
+      {
+        type: "چیستان ۳ (معمای راه‌حل)",
+        emoji: "✨",
+        question: "«پوفی فقط یک بلوط طلایی دارد و همه دوستانش به کمک نیاز دارند. کدام راه‌حل به همه کمک می‌کند؟»",
+        options: [
+          "پنهان کردن بلوط در لانه",
+          "کاشتن بلوط و مراقبت گروهی",
+          "خوردن بلوط به تنهایی",
+          "قایم کردن بلوط زیر سنگ"
+        ],
+        correct: 1
+      }
+    ];
+
+    // =========================================================
+    // ۲. افکت‌های صوتی داخلی با Web Audio API
+    // =========================================================
+    let audioCtx = null;
+    let isMuted = false;
+
+    function ensureAudio() {
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      } catch (e) {}
+    }
+
+    function playTone(freq, duration, type = 'sine', volume = 0.14, delay = 0) {
+      if (isMuted) return;
+      try {
+        ensureAudio();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(volume, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + duration);
+      } catch (e) {}
+    }
+
+    function sfxAcornFound() {
+      playTone(523.25, 0.12, 'triangle', 0.16, 0);
+      playTone(659.25, 0.12, 'triangle', 0.16, 0.09);
+      playTone(783.99, 0.22, 'triangle', 0.18, 0.18);
+    }
+
+    function sfxCorrect() {
+      playTone(587.33, 0.12, 'sine', 0.16, 0);
+      playTone(739.99, 0.12, 'sine', 0.16, 0.1);
+      playTone(880.0, 0.26, 'sine', 0.18, 0.2);
+    }
+
+    function sfxWrong() {
+      playTone(300, 0.18, 'sawtooth', 0.08, 0);
+      playTone(230, 0.25, 'sawtooth', 0.08, 0.16);
+    }
+
+    function sfxVictory() {
+      [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => {
+        playTone(n, 0.24, 'triangle', 0.16, i * 0.12);
+      });
+    }
+
+    // =========================================================
+    // ۳. ذخیره‌سازی محلی کارنامه دانش‌آموزان (localStorage)
+    // =========================================================
+    const STORAGE_KEY = 'golden_acorn_student_records_v1';
+    let studentRecords = [];
+
+    function loadLocalRecords() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            studentRecords = parsed;
+            studentRecords.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          }
+        }
+      } catch (err) {
+        studentRecords = [];
+      }
+      renderDashboardTable();
+    }
+
+    function persistLocalRecords() {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(studentRecords));
+      } catch (err) {}
+    }
+
+    function saveStudentRecord(record) {
+      studentRecords.unshift({ id: 'rec-' + Date.now(), ...record });
+      persistLocalRecords();
+      renderDashboardTable();
+    }
+
+    function clearAllStudentRecords() {
+      studentRecords = [];
+      try {
+        window.localStorage.removeItem(STORAGE_KEY);
+      } catch (err) {}
+      renderDashboardTable();
+    }
+
+    // =========================================================
+    // ۴. وضعیت بازی و توابع کمکی
+    // =========================================================
+    let currentStudent = { name: '', school: 'نبوت', grade: 'اول' };
+    let storyIndex = 0;
+    let acornsCollected = 0;
+    let quizScore = 0;
+    let isQuizOpen = false;
+    let quizLocked = false;
+    let gameActive = false;
+
+    function toFaDigits(num) {
+      return String(num).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    }
+
+    function showScreen(screenId) {
+      ['screen-register', 'screen-story', 'screen-3d', 'screen-certificate'].forEach((id) => {
+        document.getElementById(id).classList.toggle('hidden', id !== screenId);
+      });
+    }
+
+    // =========================================================
+    // ۵. ثبت‌نام و کارت‌های داستان
+    // =========================================================
+    document.getElementById('register-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      ensureAudio();
+      const nameVal = document.getElementById('student-name').value.trim();
+      const schoolVal = document.getElementById('student-school').value;
+      const gradeVal = document.getElementById('student-grade').value;
+      const errEl = document.getElementById('register-error');
+
+      if (!nameVal) {
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+      currentStudent = { name: nameVal, school: schoolVal, grade: gradeVal };
+      storyIndex = 0;
+      renderStoryCard();
+      showScreen('screen-story');
+      playTone(440, 0.12, 'triangle', 0.12);
+    });
+
+    function renderStoryCard() {
+      const card = STORY_CARDS[storyIndex];
+      document.getElementById('story-step-badge').textContent =
+        `داستان پوفی (${toFaDigits(storyIndex + 1)} از ${toFaDigits(STORY_CARDS.length)})`;
+      document.getElementById('story-visual').textContent = card.visual;
+      document.getElementById('story-title').textContent = card.title;
+      document.getElementById('story-text').textContent = card.text;
+
+      const dilemmaBox = document.getElementById('story-dilemma');
+      const feedbackEl = document.getElementById('dilemma-feedback');
+      const nextBtn = document.getElementById('story-next-btn');
+
+      feedbackEl.classList.add('hidden');
+      if (card.isDilemma) {
+        dilemmaBox.classList.remove('hidden');
+        nextBtn.textContent = 'ورود به جنگل سه‌بعدی! 🐿️🌲';
+      } else {
+        dilemmaBox.classList.add('hidden');
+        nextBtn.textContent = 'ادامه داستان ⬅️';
+      }
+    }
+
+    document.querySelectorAll('.dilemma-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const choice = btn.dataset.choice;
+        const fb = document.getElementById('dilemma-feedback');
+        fb.classList.remove('hidden', 'feedback-ok', 'feedback-warn');
+        if (choice === 'plant') {
+          sfxCorrect();
+          fb.classList.add('feedback-ok');
+          fb.textContent = '🌟 عالیه! با کاشتن بلوط طلایی و کمک همگی، یک درخت بزرگ و پربار برای همه حیوانات جنگل رشد می‌کند!';
+        } else if (choice === 'hide') {
+          sfxWrong();
+          fb.classList.add('feedback-warn');
+          fb.textContent = '🤔 اگر پنهانش کند، فقط یک بلوط دارد و دوستانش برای زمستان گرسنه می‌مانند. راه‌حل بهتر کاشتن آن است!';
+        } else {
+          sfxWrong();
+          fb.classList.add('feedback-warn');
+          fb.textContent = '🤔 یک بلوط خیلی کوچک است و با تکه‌تکه کردنش به همه نمی‌رسد. اما با کاشتن آن، یک درخت پر از بلوط داریم!';
+        }
+      });
+    });
+
+    document.getElementById('story-next-btn').addEventListener('click', () => {
+      if (storyIndex < STORY_CARDS.length - 1) {
+        storyIndex++;
+        renderStoryCard();
+        playTone(500, 0.1, 'triangle', 0.1);
+      } else {
+        start3DGame();
+      }
+    });
+
+    document.getElementById('story-skip-btn').addEventListener('click', start3DGame);
+
+    // =========================================================
+    // ۶. پنجره دوبعدی سوالات (قفل قطعی پس از اولین انتخاب)
+    // =========================================================
+    function openQuestionModal(questionIndex) {
+      const q = QUESTIONS[questionIndex];
+      isQuizOpen = true;
+      quizLocked = false;
+      joyInput.x = 0;
+      joyInput.y = 0;
+      resetJoystickVisual();
+
+      document.getElementById('quiz-badge').textContent = `${q.type} • بلوط ${toFaDigits(questionIndex + 1)} از ۸`;
+      document.getElementById('quiz-emoji').textContent = q.emoji;
+      document.getElementById('quiz-question').textContent = q.question;
+
+      const optionsContainer = document.getElementById('quiz-options');
+      optionsContainer.innerHTML = '';
+
+      const fb = document.getElementById('quiz-feedback');
+      fb.classList.add('hidden');
+      const continueBtn = document.getElementById('quiz-continue-btn');
+      continueBtn.classList.add('hidden');
+
+      const letters = ['الف', 'ب', 'ج', 'د'];
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quiz-opt-btn';
+        btn.innerHTML = `<span class="opt-letter">${letters[idx]}</span><span class="opt-text">${optText}</span>`;
+        btn.addEventListener('click', () => handleSingleAttemptAnswer(idx, questionIndex));
+        optionsContainer.appendChild(btn);
+      });
+
+      document.getElementById('quiz-modal').classList.remove('hidden');
+    }
+
+    function handleSingleAttemptAnswer(selectedIndex, questionIndex) {
+      if (quizLocked) return; // جلوگیری کامل از انتخاب مجدد
+      quizLocked = true;
+
+      const q = QUESTIONS[questionIndex];
+      const optionButtons = document.querySelectorAll('#quiz-options button');
+      const fb = document.getElementById('quiz-feedback');
+      const continueBtn = document.getElementById('quiz-continue-btn');
+
+      // قفل فوری تمام گزینه‌ها
+      optionButtons.forEach((b) => {
+        b.disabled = true;
+        b.style.pointerEvents = 'none';
+      });
+
+      fb.classList.remove('hidden', 'feedback-ok', 'feedback-err');
+
+      if (selectedIndex === q.correct) {
+        quizScore++;
+        sfxCorrect();
+        optionButtons[selectedIndex].classList.add('opt-correct-selected');
+        fb.classList.add('feedback-ok');
+        fb.textContent = '🎉 آفرین قهرمان! انتخابت کاملاً درست بود و ۱ امتیاز گرفتی!';
+      } else {
+        sfxWrong();
+        optionButtons[selectedIndex].classList.add('opt-wrong-selected');
+        optionButtons[q.correct].classList.add('opt-correct-reveal');
+        fb.classList.add('feedback-err');
+        fb.textContent = '🌱 پاسخ این سوال اشتباه ثبت شد و قابل تغییر نیست. پاسخ درست با رنگ سبز مشخص شده تا یاد بگیری!';
+      }
+
+      updateHUD();
+      continueBtn.textContent = acornsCollected >= QUESTIONS.length
+        ? 'مشاهده کارنامه و جایزه نهایی 🏆'
+        : 'ادامه جستجو در جنگل 🐿️';
+      continueBtn.classList.remove('hidden');
+    }
+
+    document.getElementById('quiz-continue-btn').addEventListener('click', () => {
+      document.getElementById('quiz-modal').classList.add('hidden');
+      isQuizOpen = false;
+      if (acornsCollected >= QUESTIONS.length) finishGame();
+    });
+
+    function updateHUD() {
+      document.getElementById('hud-acorns').textContent = `${toFaDigits(acornsCollected)} / ۸`;
+      document.getElementById('hud-score').textContent = toFaDigits(quizScore);
+    }
+
+    function finishGame() {
+      gameActive = false;
+      sfxVictory();
+
+      let persianDate = '';
+      try {
+        persianDate = new Intl.DateTimeFormat('fa-IR', {
+          year: 'numeric', month: '2-digit', day: '2-digit',
+          hour: '2-digit', minute: '2-digit'
+        }).format(new Date());
+      } catch (e) {
+        persianDate = new Date().toLocaleString();
+      }
+
+      document.getElementById('cert-student-info').textContent =
+        `${currentStudent.name} | مدرسه ${currentStudent.school} | پایه ${currentStudent.grade}`;
+      document.getElementById('cert-acorns').textContent = `${toFaDigits(acornsCollected)} از ۸ 🌰`;
+      document.getElementById('cert-score').textContent = `${toFaDigits(quizScore)} از ۸ ⭐`;
+
+      showScreen('screen-certificate');
+
+      saveStudentRecord({
+        name: currentStudent.name,
+        school: currentStudent.school,
+        grade: currentStudent.grade,
+        acorns: acornsCollected,
+        score: quizScore,
+        completed: true,
+        dateTime: persianDate,
+        createdAt: Date.now()
+      });
+    }
+
+    document.getElementById('play-again-btn').addEventListener('click', () => {
+      document.getElementById('student-name').value = '';
+      showScreen('screen-register');
+    });
+
+    // =========================================================
+    // ۷. موتور سه‌بعدی اختصاصی جنگل پاییزی (۱۰۰٪ بدون وابستگی خارجی)
+    // =========================================================
+    const canvas = document.getElementById('world-canvas');
+    const ctx = canvas.getContext('2d');
+
+    let viewW = window.innerWidth;
+    let viewH = window.innerHeight;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const puffy = { x: 0, y: 0, z: 2, rotY: Math.PI, walkPhase: 0, isMoving: false };
+    const cam = { x: 0, y: 6.4, z: 12, yawOffset: 0, pitch: 0.42 };
+    const joyInput = { x: 0, y: 0 };
+    const keysPressed = {};
+
+    const ACORN_POSITIONS = [
+      { x: 0, z: -12 },
+      { x: 14, z: -16 },
+      { x: 22, z: 2 },
+      { x: 13, z: 19 },
+      { x: -3, z: 23 },
+      { x: -19, z: 15 },
+      { x: -23, z: -4 },
+      { x: -14, z: -21 }
+    ];
+
+    const FOLIAGE_PALETTE = [
+      { main: '#ea580c', light: '#fb923c', dark: '#9a3412' },
+      { main: '#f59e0b', light: '#fcd34d', dark: '#b45309' },
+      { main: '#d97706', light: '#fbbf24', dark: '#92400e' },
+      { main: '#65a30d', light: '#a3e635', dark: '#3f6212' },
+      { main: '#dc2626', light: '#f87171', dark: '#991b1b' }
+    ];
+
+    let worldTrees = [];
+    let worldMushrooms = [];
+    let worldLeaves = [];
+    let worldAcorns = [];
+    let worldTufts = [];
+    let worldInitialized = false;
+
+    function initWorldData() {
+      if (worldInitialized) return;
+      worldInitialized = true;
+
+      // حلقه درختان مرزی
+      for (let i = 0; i < 34; i++) {
+        const a = (i / 34) * Math.PI * 2;
+        const r = 34 + (i % 3) * 2.4;
+        worldTrees.push({
+          x: Math.cos(a) * r,
+          z: Math.sin(a) * r,
+          scale: 1.15 + (i % 3) * 0.2,
+          palette: FOLIAGE_PALETTE[i % FOLIAGE_PALETTE.length],
+          collider: false
+        });
+      }
+
+      // درختان داخلی جنگل
+      const innerCoords = [
+        [9, -6], [-9, -8], [8, 10], [-10, 9],
+        [24, -14], [-25, -14], [25, 15], [-24, 18],
+        [2, -26], [-2, 29], [28, -2], [-29, 3],
+        [17, -25], [-18, 25]
+      ];
+      innerCoords.forEach(([tx, tz], idx) => {
+        worldTrees.push({
+          x: tx,
+          z: tz,
+          scale: 0.95 + (idx % 3) * 0.16,
+          palette: FOLIAGE_PALETTE[idx % FOLIAGE_PALETTE.length],
+          collider: true,
+          radius: 1.15 * (0.95 + (idx % 3) * 0.16)
+        });
+      });
+
+      // قارچ‌ها و علف‌های تزیینی روی زمین برای درک بهتر حرکت سه‌بعدی
+      for (let i = 0; i < 18; i++) {
+        const a = (i / 18) * Math.PI * 2 + 0.3;
+        const r = 8 + (i % 4) * 6.5;
+        worldMushrooms.push({ x: Math.cos(a) * r, z: Math.sin(a) * r });
+      }
+      for (let i = 0; i < 42; i++) {
+        const a = (i / 42) * Math.PI * 2 + (i % 5) * 0.17;
+        const r = 4 + ((i * 7) % 27);
+        worldTufts.push({ x: Math.cos(a) * r, z: Math.sin(a) * r, color: i % 2 === 0 ? '#65a30d' : '#d97706' });
+      }
+
+      // برگ‌های پاییزی معلق
+      for (let i = 0; i < 36; i++) {
+        worldLeaves.push({
+          x: (Math.random() - 0.5) * 52,
+          y: 2 + Math.random() * 10,
+          z: (Math.random() - 0.5) * 52,
+          speed: 0.7 + Math.random() * 0.8,
+          drift: Math.random() * Math.PI * 2,
+          color: FOLIAGE_PALETTE[i % FOLIAGE_PALETTE.length].main
+        });
+      }
+
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+      setupCameraDrag();
+    }
+
+    function resetAcorns() {
+      worldAcorns = ACORN_POSITIONS.map((p, idx) => ({
+        x: p.x,
+        z: p.z,
+        index: idx,
+        collected: false
+      }));
+    }
+
+    function resizeCanvas() {
+      viewW = window.innerWidth;
+      viewH = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(viewW * dpr);
+      canvas.height = Math.floor(viewH * dpr);
+      canvas.style.width = viewW + 'px';
+      canvas.style.height = viewH + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function start3DGame() {
+      initWorldData();
+      acornsCollected = 0;
+      quizScore = 0;
+      isQuizOpen = false;
+      gameActive = true;
+      puffy.x = 0;
+      puffy.y = 0;
+      puffy.z = 2;
+      puffy.rotY = Math.PI;
+      cam.yawOffset = 0;
+      cam.x = 0;
+      cam.y = 6.2;
+      cam.z = 11.5;
+
+      resetAcorns();
+      updateHUD();
+      showScreen('screen-3d');
+      resizeCanvas();
+
+      const hint = document.getElementById('touch-hint');
+      hint.style.opacity = '1';
+      setTimeout(() => { hint.style.opacity = '0'; }, 4200);
+    }
+
+    // چرخش دوربین با کشیدن انگشت روی صفحه یا ماوس
+    function setupCameraDrag() {
+      let dragging = false;
+      let lastX = 0;
+      canvas.addEventListener('mousedown', (e) => { dragging = true; lastX = e.clientX; });
+      window.addEventListener('mouseup', () => { dragging = false; });
+      window.addEventListener('mousemove', (e) => {
+        if (!dragging || !gameActive || isQuizOpen) return;
+        cam.yawOffset -= (e.clientX - lastX) * 0.006;
+        lastX = e.clientX;
+      });
+
+      canvas.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) { dragging = true; lastX = e.touches[0].clientX; }
+      }, { passive: true });
+      canvas.addEventListener('touchend', () => { dragging = false; }, { passive: true });
+      canvas.addEventListener('touchmove', (e) => {
+        if (!dragging || !gameActive || isQuizOpen || e.touches.length !== 1) return;
+        cam.yawOffset -= (e.touches[0].clientX - lastX) * 0.007;
+        lastX = e.touches[0].clientX;
+      }, { passive: true });
+    }
+
+    // تابع تبدیل مختصات سه‌بعدی جهان به صفحه دوبعدی (Perspective Projection)
+    function project3D(wx, wy, wz, sinYaw, cosYaw, sinPitch, cosPitch, focal) {
+      const dx = wx - cam.x;
+      const dy = wy - cam.y;
+      const dz = wz - cam.z;
+
+      // چرخش حول محور Y (زاویه دوربین)
+      const rx = dx * cosYaw - dz * sinYaw;
+      const rz1 = dx * sinYaw + dz * cosYaw;
+
+      // چرخش حول محور X (شیب دوربین به سمت پایین)
+      const ry = dy * cosPitch - rz1 * sinPitch;
+      const rz = dy * sinPitch + rz1 * cosPitch;
+
+      // چون دوربین به سمت منفی Z محلی نگاه می‌کند، عمق برابر -rz است
+      const depth = -rz;
+      if (depth <= 0.6) return null;
+
+      const scale = focal / depth;
+      return {
+        x: viewW * 0.5 + rx * scale,
+        y: viewH * 0.5 - ry * scale,
+        scale,
+        depth
+      };
+    }
+
+    // رسم دایره سه‌بعدی روی زمین (برای سایه، مسیر و حلقه نورانی)
+    function drawGroundCircle(cx, cz, radius, fillStyle, strokeStyle, sinY, cosY, sinP, cosP, focal, segments = 20) {
+      ctx.beginPath();
+      let started = false;
+      for (let i = 0; i <= segments; i++) {
+        const a = (i / segments) * Math.PI * 2;
+        const p = project3D(cx + Math.cos(a) * radius, 0.03, cz + Math.sin(a) * radius, sinY, cosY, sinP, cosP, focal);
+        if (!p) continue;
+        if (!started) { ctx.moveTo(p.x, p.y); started = true; }
+        else ctx.lineTo(p.x, p.y);
+      }
+      if (!started) return;
+      ctx.closePath();
+      if (fillStyle) { ctx.fillStyle = fillStyle; ctx.fill(); }
+      if (strokeStyle) { ctx.strokeStyle = strokeStyle; ctx.lineWidth = 2; ctx.stroke(); }
+    }
+
+    // رسم یک درخت پاییزی سه‌بعدی
+    function drawTree3D(tree, projBase, sinY, cosY, sinP, cosP, focal) {
+      const s = tree.scale;
+      const pTop = project3D(tree.x, 3.6 * s, tree.z, sinY, cosY, sinP, cosP, focal);
+      const pCrown1 = project3D(tree.x, 4.3 * s, tree.z, sinY, cosY, sinP, cosP, focal);
+      const pCrown2 = project3D(tree.x + 0.6 * s, 5.4 * s, tree.z + 0.3 * s, sinY, cosY, sinP, cosP, focal);
+      if (!pTop || !pCrown1) return;
+
+      // سایه روی زمین
+      ctx.fillStyle = 'rgba(69, 26, 3, 0.18)';
+      ctx.beginPath();
+      ctx.ellipse(projBase.x, projBase.y, 1.8 * s * projBase.scale, 0.7 * s * projBase.scale, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // تنه درخت
+      const baseW = 0.62 * s * projBase.scale;
+      const topW = 0.36 * s * pTop.scale;
+      ctx.fillStyle = '#78350f';
+      ctx.beginPath();
+      ctx.moveTo(projBase.x - baseW, projBase.y);
+      ctx.lineTo(projBase.x + baseW, projBase.y);
+      ctx.lineTo(pTop.x + topW, pTop.y);
+      ctx.lineTo(pTop.x - topW, pTop.y);
+      ctx.closePath();
+      ctx.fill();
+
+      // شاخ و برگ لایه‌لایه با سایه‌روشن سه‌بعدی
+      const r1 = 2.25 * s * pCrown1.scale;
+      const grad1 = ctx.createRadialGradient(pCrown1.x - r1 * 0.3, pCrown1.y - r1 * 0.3, r1 * 0.1, pCrown1.x, pCrown1.y, r1);
+      grad1.addColorStop(0, tree.palette.light);
+      grad1.addColorStop(0.55, tree.palette.main);
+      grad1.addColorStop(1, tree.palette.dark);
+      ctx.fillStyle = grad1;
+      ctx.beginPath();
+      ctx.arc(pCrown1.x, pCrown1.y, r1, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (pCrown2) {
+        const r2 = 1.55 * s * pCrown2.scale;
+        const grad2 = ctx.createRadialGradient(pCrown2.x - r2 * 0.3, pCrown2.y - r2 * 0.3, r2 * 0.1, pCrown2.x, pCrown2.y, r2);
+        grad2.addColorStop(0, tree.palette.light);
+        grad2.addColorStop(0.6, tree.palette.main);
+        grad2.addColorStop(1, tree.palette.dark);
+        ctx.fillStyle = grad2;
+        ctx.beginPath();
+        ctx.arc(pCrown2.x, pCrown2.y, r2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // رسم بلوط طلایی درخشان سه‌بعدی
+    function drawAcorn3D(acorn, projBase, elapsed, sinY, cosY, sinP, cosP, focal) {
+      const bob = Math.sin(elapsed * 3.4 + acorn.index) * 0.22;
+      const pNut = project3D(acorn.x, 1.25 + bob, acorn.z, sinY, cosY, sinP, cosP, focal);
+      const pBeamTop = project3D(acorn.x, 6.5, acorn.z, sinY, cosY, sinP, cosP, focal);
+      if (!pNut) return;
+
+      // ستون نور طلایی برای دیده شدن از دور
+      if (pBeamTop) {
+        const bw = 0.72 * projBase.scale;
+        const tw = 0.25 * pBeamTop.scale;
+        const beamGrad = ctx.createLinearGradient(projBase.x, projBase.y, pBeamTop.x, pBeamTop.y);
+        beamGrad.addColorStop(0, 'rgba(254, 240, 138, 0.35)');
+        beamGrad.addColorStop(1, 'rgba(254, 240, 138, 0.0)');
+        ctx.fillStyle = beamGrad;
+        ctx.beginPath();
+        ctx.moveTo(projBase.x - bw, projBase.y);
+        ctx.lineTo(projBase.x + bw, projBase.y);
+        ctx.lineTo(pBeamTop.x + tw, pBeamTop.y);
+        ctx.lineTo(pBeamTop.x - tw, pBeamTop.y);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // حلقه نورانی تپنده روی زمین
+      const pulse = 1 + Math.sin(elapsed * 4 + acorn.index) * 0.14;
+      ctx.strokeStyle = 'rgba(250, 204, 21, 0.85)';
+      ctx.lineWidth = Math.max(2, 0.12 * projBase.scale);
+      ctx.beginPath();
+      ctx.ellipse(projBase.x, projBase.y, 1.05 * pulse * projBase.scale, 0.42 * pulse * projBase.scale, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // بدنه بلوط طلایی
+      const r = 0.62 * pNut.scale;
+      const nutGrad = ctx.createRadialGradient(pNut.x - r * 0.3, pNut.y - r * 0.2, r * 0.1, pNut.x, pNut.y, r * 1.2);
+      nutGrad.addColorStop(0, '#fef9c3');
+      nutGrad.addColorStop(0.45, '#facc15');
+      nutGrad.addColorStop(1, '#b45309');
+
+      ctx.fillStyle = nutGrad;
+      ctx.beginPath();
+      ctx.ellipse(pNut.x, pNut.y + r * 0.12, r * 0.85, r * 1.08, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // کلاهک قهوه‌ای بلوط
+      ctx.fillStyle = '#78350f';
+      ctx.beginPath();
+      ctx.ellipse(pNut.x, pNut.y - r * 0.45, r * 0.92, r * 0.48, 0, Math.PI, Math.PI * 2);
+      ctx.fill();
+
+      // ساقه کوچک بالای کلاهک
+      ctx.strokeStyle = '#78350f';
+      ctx.lineWidth = Math.max(2, r * 0.18);
+      ctx.beginPath();
+      ctx.moveTo(pNut.x, pNut.y - r * 0.85);
+      ctx.lineTo(pNut.x + r * 0.12, pNut.y - r * 1.25);
+      ctx.stroke();
+    }
+
+    // رسم پوفی سنجاب سه‌بعدی با چرخش ۳۶۰ درجه واقعی
+    function drawPuffy3D(elapsed, sinY, cosY, sinP, cosP, focal) {
+      const pShadow = project3D(puffy.x, 0.04, puffy.z, sinY, cosY, sinP, cosP, focal);
+      if (pShadow) {
+        ctx.fillStyle = 'rgba(69, 26, 3, 0.25)';
+        ctx.beginPath();
+        ctx.ellipse(pShadow.x, pShadow.y, 0.95 * pShadow.scale, 0.4 * pShadow.scale, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      const sinR = Math.sin(puffy.rotY);
+      const cosR = Math.cos(puffy.rotY);
+      const toWorld = (lx, ly, lz) => ({
+        x: puffy.x + lx * cosR + lz * sinR,
+        y: puffy.y + ly,
+        z: puffy.z - lx * sinR + lz * cosR
+      });
+
+      const wag = Math.sin(elapsed * (puffy.isMoving ? 14 : 3.5)) * 0.18;
+      const step = puffy.isMoving ? Math.sin(elapsed * 14) * 0.22 : 0;
+
+      // اجزای سه‌بعدی پوفی برای مرتب‌سازی عمقی دقیق
+      const parts = [
+        // دم پرپشت
+        { ...toWorld(wag, 1.05, -0.82), r: 0.44, c1: '#fb923c', c2: '#c2410c' },
+        { ...toWorld(wag * 1.4, 1.55, -0.92), r: 0.52, c1: '#fb923c', c2: '#ea580c' },
+        { ...toWorld(wag * 1.7, 2.02, -0.68), r: 0.36, c1: '#fdba74', c2: '#c2410c' },
+        // بدن و شکم کرم‌رنگ
+        { ...toWorld(0, 0.78, 0), r: 0.68, c1: '#fb923c', c2: '#c2410c' },
+        { ...toWorld(0, 0.72, 0.36), r: 0.44, c1: '#fff7ed', c2: '#fed7aa' },
+        // پاها
+        { ...toWorld(-0.3, 0.22 + Math.max(0, step), 0.35), r: 0.2, c1: '#ea580c', c2: '#9a3412' },
+        { ...toWorld(0.3, 0.22 + Math.max(0, -step), 0.35), r: 0.2, c1: '#ea580c', c2: '#9a3412' },
+        { ...toWorld(-0.32, 0.22 + Math.max(0, -step), -0.32), r: 0.21, c1: '#ea580c', c2: '#9a3412' },
+        { ...toWorld(0.32, 0.22 + Math.max(0, step), -0.32), r: 0.21, c1: '#ea580c', c2: '#9a3412' },
+        // سر، گوش‌ها، چشم‌ها و بینی
+        { ...toWorld(0, 1.42, 0.42), r: 0.5, c1: '#fb923c', c2: '#ea580c' },
+        { ...toWorld(-0.24, 1.88, 0.36), r: 0.17, c1: '#ea580c', c2: '#9a3412' },
+        { ...toWorld(0.24, 1.88, 0.36), r: 0.17, c1: '#ea580c', c2: '#9a3412' },
+        { ...toWorld(-0.18, 1.5, 0.85), r: 0.085, c1: '#1c1917', c2: '#000000' },
+        { ...toWorld(0.18, 1.5, 0.85), r: 0.085, c1: '#1c1917', c2: '#000000' },
+        { ...toWorld(0, 1.36, 0.94), r: 0.08, c1: '#78350f', c2: '#451a03' }
+      ];
+
+      const projectedParts = [];
+      for (const pt of parts) {
+        const p = project3D(pt.x, pt.y, pt.z, sinY, cosY, sinP, cosP, focal);
+        if (p) projectedParts.push({ p, r: pt.r, c1: pt.c1, c2: pt.c2 });
+      }
+      projectedParts.sort((a, b) => b.p.depth - a.p.depth);
+
+      for (const item of projectedParts) {
+        const rad = Math.max(1.5, item.r * item.p.scale);
+        const g = ctx.createRadialGradient(item.p.x - rad * 0.3, item.p.y - rad * 0.3, rad * 0.1, item.p.x, item.p.y, rad);
+        g.addColorStop(0, item.c1);
+        g.addColorStop(1, item.c2);
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(item.p.x, item.p.y, rad, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // رسم خرگوش کوچولو و جوجه‌تیغی (دوستان جنگل)
+    function drawNPC3D(type, x, z, sinY, cosY, sinP, cosP, focal) {
+      const pBase = project3D(x, 0.05, z, sinY, cosY, sinP, cosP, focal);
+      if (!pBase) return;
+      ctx.fillStyle = 'rgba(69, 26, 3, 0.2)';
+      ctx.beginPath();
+      ctx.ellipse(pBase.x, pBase.y, 0.65 * pBase.scale, 0.28 * pBase.scale, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (type === 'rabbit') {
+        const pBody = project3D(x, 0.55, z, sinY, cosY, sinP, cosP, focal);
+        const pHead = project3D(x, 1.12, z + 0.15, sinY, cosY, sinP, cosP, focal);
+        if (!pBody || !pHead) return;
+        ctx.fillStyle = '#fffbeb';
+        ctx.beginPath(); ctx.arc(pBody.x, pBody.y, 0.55 * pBody.scale, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(pHead.x, pHead.y, 0.38 * pHead.scale, 0, Math.PI * 2); ctx.fill();
+        // گوش‌های بلند خرگوش
+        ctx.beginPath(); ctx.ellipse(pHead.x - 0.14 * pHead.scale, pHead.y - 0.55 * pHead.scale, 0.1 * pHead.scale, 0.32 * pHead.scale, -0.1, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(pHead.x + 0.14 * pHead.scale, pHead.y - 0.55 * pHead.scale, 0.1 * pHead.scale, 0.32 * pHead.scale, 0.1, 0, Math.PI * 2); ctx.fill();
+      } else {
+        const pBody = project3D(x, 0.45, z, sinY, cosY, sinP, cosP, focal);
+        if (!pBody) return;
+        ctx.fillStyle = '#78350f';
+        ctx.beginPath(); ctx.arc(pBody.x, pBody.y, 0.52 * pBody.scale, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fde68a';
+        ctx.beginPath(); ctx.arc(pBody.x + 0.28 * pBody.scale, pBody.y + 0.08 * pBody.scale, 0.24 * pBody.scale, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    // =========================================================
+    // ۸. کنترل جوی‌استیک لمسی موبایل و کیبورد
+    // =========================================================
+    const joystickZone = document.getElementById('joystick-zone');
+    const joystickKnob = document.getElementById('joystick-knob');
+    let joyTouchId = null;
+    const maxJoyRadius = 38;
+
+    function updateJoystickFromPoint(clientX, clientY) {
+      const rect = joystickZone.getBoundingClientRect();
+      let dx = clientX - (rect.left + rect.width / 2);
+      let dy = clientY - (rect.top + rect.height / 2);
+      const dist = Math.hypot(dx, dy);
+      if (dist > maxJoyRadius) {
+        dx = (dx / dist) * maxJoyRadius;
+        dy = (dy / dist) * maxJoyRadius;
+      }
+      joystickKnob.style.transform = `translate(${dx}px, ${dy}px)`;
+      joyInput.x = dx / maxJoyRadius;
+      joyInput.y = dy / maxJoyRadius;
+    }
+
+    function resetJoystickVisual() {
+      joystickKnob.style.transform = 'translate(0px, 0px)';
+    }
+
+    joystickZone.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      ensureAudio();
+      const t = e.changedTouches[0];
+      joyTouchId = t.identifier;
+      updateJoystickFromPoint(t.clientX, t.clientY);
+    }, { passive: false });
+
+    joystickZone.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      for (let i = 0; i < e.changedTouches.length; i++) {
+        if (e.changedTouches[i].identifier === joyTouchId) {
+          updateJoystickFromPoint(e.changedTouches[i].clientX, e.changedTouches[i].clientY);
+          break;
+        }
+      }
+    }, { passive: false });
+
+    const endTouchJoy = (e) => {
+      for (let i = 0; i < e.changedTouches.length; i++) {
+        if (e.changedTouches[i].identifier === joyTouchId) {
+          joyTouchId = null;
+          joyInput.x = 0;
+          joyInput.y = 0;
+          resetJoystickVisual();
+          break;
+        }
+      }
+    };
+    joystickZone.addEventListener('touchend', endTouchJoy);
+    joystickZone.addEventListener('touchcancel', endTouchJoy);
+
+    let mouseJoyActive = false;
+    joystickZone.addEventListener('mousedown', (e) => {
+      e.stopPropagation();
+      mouseJoyActive = true;
+      updateJoystickFromPoint(e.clientX, e.clientY);
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (mouseJoyActive) updateJoystickFromPoint(e.clientX, e.clientY);
+    });
+    window.addEventListener('mouseup', () => {
+      if (mouseJoyActive) {
+        mouseJoyActive = false;
+        joyInput.x = 0;
+        joyInput.y = 0;
+        resetJoystickVisual();
+      }
+    });
+
+    window.addEventListener('keydown', (e) => { keysPressed[e.key.toLowerCase()] = true; });
+    window.addEventListener('keyup', (e) => { keysPressed[e.key.toLowerCase()] = false; });
+
+    // =========================================================
+    // ۹. حلقه اصلی بازی و رندر سه‌بعدی (۶۰ فریم روان)
+    // =========================================================
+    let lastTime = performance.now();
+
+    function gameLoop(now) {
+      requestAnimationFrame(gameLoop);
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      if (!gameActive || !worldInitialized) return;
+      const elapsed = now * 0.001;
+
+      // ۱) به‌روزرسانی حرکت پوفی
+      puffy.isMoving = false;
+      if (!isQuizOpen) {
+        let moveX = joyInput.x;
+        let moveZ = joyInput.y;
+        if (keysPressed['arrowup'] || keysPressed['w']) moveZ -= 1;
+        if (keysPressed['arrowdown'] || keysPressed['s']) moveZ += 1;
+        if (keysPressed['arrowleft'] || keysPressed['a']) moveX -= 1;
+        if (keysPressed['arrowright'] || keysPressed['d']) moveX += 1;
+
+        const mag = Math.hypot(moveX, moveZ);
+        if (mag > 0.08) {
+          puffy.isMoving = true;
+          const nx = moveX / Math.max(mag, 1);
+          const nz = moveZ / Math.max(mag, 1);
+
+          const sinC = Math.sin(cam.yawOffset);
+          const cosC = Math.cos(cam.yawOffset);
+          const worldDX = nx * cosC + nz * sinC;
+          const worldDZ = -nx * sinC + nz * cosC;
+
+          const speed = 10.5 * Math.min(mag, 1);
+          const nextX = puffy.x + worldDX * speed * dt;
+          const nextZ = puffy.z + worldDZ * speed * dt;
+
+          let blocked = Math.hypot(nextX, nextZ) > 31;
+          if (!blocked) {
+            for (const t of worldTrees) {
+              if (t.collider && Math.hypot(nextX - t.x, nextZ - t.z) < t.radius + 0.65) {
+                blocked = true;
+                break;
+              }
+            }
+          }
+
+          if (!blocked) {
+            puffy.x = nextX;
+            puffy.z = nextZ;
+          }
+
+          const targetRot = Math.atan2(worldDX, worldDZ);
+          let diff = targetRot - puffy.rotY;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          while (diff < -Math.PI) diff += Math.PI * 2;
+          puffy.rotY += diff * Math.min(1, dt * 12);
+
+          puffy.y = Math.abs(Math.sin(elapsed * 13)) * 0.28;
+        } else {
+          puffy.y *= 0.85;
+        }
+      }
+
+      // ۲) بررسی جمع‌آوری بلوط و قطب‌نما
+      let nearestAcorn = null;
+      let nearestDist = Infinity;
+      for (const ac of worldAcorns) {
+        if (ac.collected) continue;
+        const d = Math.hypot(puffy.x - ac.x, puffy.z - ac.z);
+        if (d < nearestDist) {
+          nearestDist = d;
+          nearestAcorn = ac;
+        }
+        if (!isQuizOpen && d < 2.25) {
+          ac.collected = true;
+          const qIdx = acornsCollected;
+          acornsCollected++;
+          updateHUD();
+          sfxAcornFound();
+          openQuestionModal(qIdx);
+          break;
+        }
+      }
+
+      if (nearestAcorn) {
+        const dx = nearestAcorn.x - puffy.x;
+        const dz = nearestAcorn.z - puffy.z;
+        const angleToAcorn = Math.atan2(dx, -dz) - cam.yawOffset;
+        document.getElementById('compass-arrow').style.transform = `rotate(${(angleToAcorn * 180) / Math.PI}deg)`;
+        document.getElementById('compass-text').textContent = `${toFaDigits(Math.max(1, Math.round(nearestDist)))} قدم تا بلوط طلایی بعدی`;
+      }
+
+      // ۳) تعقیب نرم دوربین سه‌بعدی
+      const camDist = 9.5;
+      const desiredCamX = puffy.x + Math.sin(cam.yawOffset) * camDist;
+      const desiredCamZ = puffy.z + Math.cos(cam.yawOffset) * camDist;
+      cam.x += (desiredCamX - cam.x) * Math.min(1, dt * 6);
+      cam.z += (desiredCamZ - cam.z) * Math.min(1, dt * 6);
+      cam.y = 6.2;
+
+      // ۴) رندر آسمان پاییزی و افق
+      const horizonY = viewH * 0.34;
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
+      skyGrad.addColorStop(0, '#fcd34d');
+      skyGrad.addColorStop(0.55, '#fed7aa');
+      skyGrad.addColorStop(1, '#ffedd5');
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, viewW, horizonY + 2);
+
+      // خورشید گرم پاییزی
+      const sunX = ((viewW * 0.5 - cam.yawOffset * 180) % (viewW * 1.6) + viewW * 1.6) % (viewW * 1.6) - viewW * 0.3;
+      const sunGrad = ctx.createRadialGradient(sunX, horizonY * 0.42, 8, sunX, horizonY * 0.42, 62);
+      sunGrad.addColorStop(0, '#fffbeb');
+      sunGrad.addColorStop(0.4, 'rgba(254, 240, 138, 0.85)');
+      sunGrad.addColorStop(1, 'rgba(254, 240, 138, 0)');
+      ctx.fillStyle = sunGrad;
+      ctx.beginPath();
+      ctx.arc(sunX, horizonY * 0.42, 62, 0, Math.PI * 2);
+      ctx.fill();
+
+      // زمین سبز پاییزی
+      const groundGrad = ctx.createLinearGradient(0, horizonY, 0, viewH);
+      groundGrad.addColorStop(0, '#a3be5b');
+      groundGrad.addColorStop(0.35, '#84a942');
+      groundGrad.addColorStop(1, '#658c2e');
+      ctx.fillStyle = groundGrad;
+      ctx.fillRect(0, horizonY, viewW, viewH - horizonY);
+
+      const sinY = Math.sin(cam.yawOffset);
+      const cosY = Math.cos(cam.yawOffset);
+      const sinP = Math.sin(cam.pitch);
+      const cosP = Math.cos(cam.pitch);
+      const focal = Math.min(viewW, viewH) * 0.92;
+
+      // مسیر خاکی دایره‌ای و میدان مرکزی روی زمین سه‌بعدی
+      drawGroundCircle(0, 0, 19.5, 'rgba(217, 160, 91, 0.72)', null, sinY, cosY, sinP, cosP, focal, 32);
+      drawGroundCircle(0, 0, 15.5, '#84a942', null, sinY, cosY, sinP, cosP, focal, 32);
+      drawGroundCircle(0, 0, 6.2, 'rgba(217, 160, 91, 0.8)', null, sinY, cosY, sinP, cosP, focal, 24);
+
+      // علف‌ها و برگ‌های ریخته روی زمین
+      for (const tf of worldTufts) {
+        const p = project3D(tf.x, 0.05, tf.z, sinY, cosY, sinP, cosP, focal);
+        if (!p || p.depth > 48) continue;
+        ctx.fillStyle = tf.color;
+        ctx.beginPath();
+        ctx.ellipse(p.x, p.y, 0.35 * p.scale, 0.14 * p.scale, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // ۵) جمع‌آوری تمام اشیاء سه‌بعدی و مرتب‌سازی از دور به نزدیک
+      const renderQueue = [];
+
+      for (const t of worldTrees) {
+        const p = project3D(t.x, 0, t.z, sinY, cosY, sinP, cosP, focal);
+        if (p && p.depth < 65) renderQueue.push({ type: 'tree', data: t, p, depth: p.depth });
+      }
+
+      for (const m of worldMushrooms) {
+        const p = project3D(m.x, 0, m.z, sinY, cosY, sinP, cosP, focal);
+        if (p && p.depth < 45) renderQueue.push({ type: 'mushroom', data: m, p, depth: p.depth });
+      }
+
+      for (const ac of worldAcorns) {
+        if (ac.collected) continue;
+        const p = project3D(ac.x, 0, ac.z, sinY, cosY, sinP, cosP, focal);
+        if (p && p.depth < 65) renderQueue.push({ type: 'acorn', data: ac, p, depth: p.depth });
+      }
+
+      const pRabbit = project3D(4.5, 0, -2.5, sinY, cosY, sinP, cosP, focal);
+      if (pRabbit) renderQueue.push({ type: 'rabbit', p: pRabbit, depth: pRabbit.depth });
+
+      const pHedge = project3D(-4.5, 0, -2.0, sinY, cosY, sinP, cosP, focal);
+      if (pHedge) renderQueue.push({ type: 'hedgehog', p: pHedge, depth: pHedge.depth });
+
+      const pPuffy = project3D(puffy.x, 0, puffy.z, sinY, cosY, sinP, cosP, focal);
+      if (pPuffy) renderQueue.push({ type: 'puffy', p: pPuffy, depth: pPuffy.depth });
+
+      // برگ‌های معلق پاییزی
+      for (const lf of worldLeaves) {
+        lf.y -= lf.speed * dt;
+        lf.x += Math.sin(elapsed + lf.drift) * 0.45 * dt;
+        if (lf.y < 0.2) lf.y = 10 + Math.random() * 4;
+        const p = project3D(lf.x, lf.y, lf.z, sinY, cosY, sinP, cosP, focal);
+        if (p && p.depth < 42) renderQueue.push({ type: 'leaf', data: lf, p, depth: p.depth });
+      }
+
+      // مرتب‌سازی عمقی (دورترها اول کشیده شوند)
+      renderQueue.sort((a, b) => b.depth - a.depth);
+
+      for (const item of renderQueue) {
+        if (item.type === 'tree') {
+          drawTree3D(item.data, item.p, sinY, cosY, sinP, cosP, focal);
+        } else if (item.type === 'acorn') {
+          drawAcorn3D(item.data, item.p, elapsed, sinY, cosY, sinP, cosP, focal);
+        } else if (item.type === 'puffy') {
+          drawPuffy3D(elapsed, sinY, cosY, sinP, cosP, focal);
+        } else if (item.type === 'rabbit') {
+          drawNPC3D('rabbit', 4.5, -2.5, sinY, cosY, sinP, cosP, focal);
+        } else if (item.type === 'hedgehog') {
+          drawNPC3D('hedgehog', -4.5, -2.0, sinY, cosY, sinP, cosP, focal);
+        } else if (item.type === 'mushroom') {
+          const s = item.p.scale;
+          ctx.fillStyle = '#fef3c7';
+          ctx.fillRect(item.p.x - 0.14 * s, item.p.y - 0.42 * s, 0.28 * s, 0.42 * s);
+          ctx.fillStyle = '#e11d48';
+          ctx.beginPath();
+          ctx.arc(item.p.x, item.p.y - 0.42 * s, 0.42 * s, Math.PI, Math.PI * 2);
+          ctx.fill();
+        } else if (item.type === 'leaf') {
+          const s = Math.max(2, 0.22 * item.p.scale);
+          ctx.fillStyle = item.data.color;
+          ctx.beginPath();
+          ctx.ellipse(item.p.x, item.p.y, s, s * 0.55, elapsed + item.data.drift, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    // =========================================================
+    // ۱۰. کنترل صدا و پنل مشاور (رمز 1390 + جدول + خروجی اکسل)
+    // =========================================================
+    document.getElementById('mute-btn').addEventListener('click', () => {
+      isMuted = !isMuted;
+      document.getElementById('mute-btn').textContent = isMuted ? '🔇' : '🔊';
+    });
+
+    const pinModal = document.getElementById('pin-modal');
+    const pinInput = document.getElementById('pin-input');
+    const pinError = document.getElementById('pin-error');
+    const dashModal = document.getElementById('dashboard-modal');
+
+    document.getElementById('open-counselor-btn').addEventListener('click', () => {
+      pinInput.value = '';
+      pinError.classList.add('hidden');
+      pinModal.classList.remove('hidden');
+      setTimeout(() => pinInput.focus(), 100);
+    });
+
+    document.getElementById('pin-cancel-btn').addEventListener('click', () => {
+      pinModal.classList.add('hidden');
+    });
+
+    function submitCounselorPin() {
+      if (pinInput.value.trim() === '1390') {
+        pinModal.classList.add('hidden');
+        renderDashboardTable();
+        dashModal.classList.remove('hidden');
+      } else {
+        pinError.classList.remove('hidden');
+        sfxWrong();
+      }
+    }
+
+    document.getElementById('pin-submit-btn').addEventListener('click', submitCounselorPin);
+    pinInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') submitCounselorPin();
+    });
+
+    document.getElementById('close-dashboard-btn').addEventListener('click', () => {
+      dashModal.classList.add('hidden');
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderDashboardTable() {
+      const tbody = document.getElementById('dash-table-body');
+      const totalEl = document.getElementById('dash-total-count');
+      const avgEl = document.getElementById('dash-avg-score');
+
+      totalEl.textContent = toFaDigits(studentRecords.length);
+      if (studentRecords.length === 0) {
+        avgEl.textContent = '۰';
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:24px; color:#b45309; font-weight:700;">هنوز رکوردی ثبت نشده است.</td></tr>';
+        return;
+      }
+
+      const sumScore = studentRecords.reduce((acc, r) => acc + (Number(r.score) || 0), 0);
+      avgEl.textContent = toFaDigits((sumScore / studentRecords.length).toFixed(1));
+
+      tbody.innerHTML = studentRecords.map((r, i) => `
+        <tr>
+          <td style="font-weight:900; color:#b45309;">${toFaDigits(i + 1)}</td>
+          <td style="font-weight:800;">${escapeHtml(r.name || '-')}</td>
+          <td>${escapeHtml(r.school || '-')}</td>
+          <td>${escapeHtml(r.grade || '-')}</td>
+          <td style="font-weight:700; color:#b45309;">${toFaDigits(r.acorns ?? 0)} / ۸</td>
+          <td>
+            <span class="score-pill ${Number(r.score) >= 6 ? 'high' : 'mid'}">
+              ${toFaDigits(r.score ?? 0)} از ۸
+            </span>
+          </td>
+          <td style="font-size:12px; color:#4b5563;" dir="ltr">${escapeHtml(r.dateTime || '-')}</td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('export-csv-btn').addEventListener('click', () => {
+      const headers = ['ردیف', 'نام دانش‌آموز', 'مدرسه', 'پایه', 'بلوط‌های جمع‌شده', 'نمره آزمون (از ۸)', 'تاریخ و ساعت'];
+      const rows = studentRecords.map((r, i) => [
+        i + 1,
+        `"${(r.name || '').replace(/"/g, '""')}"`,
+        `"${(r.school || '').replace(/"/g, '""')}"`,
+        `"${(r.grade || '').replace(/"/g, '""')}"`,
+        r.acorns ?? 0,
+        r.score ?? 0,
+        `"${(r.dateTime || '').replace(/"/g, '""')}"`
+      ]);
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows.map((row) => row.join(','))].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'karnameh-sanjaab-va-baloot.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    const confirmClearModal = document.getElementById('confirm-clear-modal');
+    document.getElementById('clear-data-btn').addEventListener('click', () => {
+      confirmClearModal.classList.remove('hidden');
+    });
+    document.getElementById('confirm-clear-no').addEventListener('click', () => {
+      confirmClearModal.classList.add('hidden');
+    });
+    document.getElementById('confirm-clear-yes').addEventListener('click', () => {
+      clearAllStudentRecords();
+      confirmClearModal.classList.add('hidden');
+    });
+
+    window.onload = function () {
+      loadLocalRecords();
+      requestAnimationFrame(gameLoop);
+    };
+  </script>
+</body>
+</html>
